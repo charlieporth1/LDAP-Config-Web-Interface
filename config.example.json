@@ -1,0 +1,50 @@
+{
+  "secret_key": "CHANGE_ME_TO_A_LONG_RANDOM_HEX_STRING",
+  "mode": "ldap",
+  "host": "0.0.0.0",
+  "port": 8443,
+  "session_cookie_secure": false,
+  "ldap": {
+    "uri": "ldaps://localhost:636",
+    "use_ssl": true,
+    "start_tls": false,
+    "tls_verify": true,
+    "ca_cert_path": "",
+    "base_dn": "dc=example,dc=local",
+    "bind_dn": "cn=admin,dc=example,dc=local",
+    "bind_password": "",
+    "users_ou": "ou=users,dc=example,dc=local",
+    "service_accounts_ou": "ou=service-accounts,dc=example,dc=local",
+    "groups_ou": "ou=groups,dc=example,dc=local",
+    "group_object_class": "groupOfNames",
+    "group_member_attr": "member",
+    "user_id_attr": "uid",
+    "admin_group_dn": "cn=ldap-admins,ou=groups,dc=example,dc=local",
+    "config_bind_dn": "",
+    "config_bind_password": "",
+    "connect_timeout": 8
+  },
+  "system": {
+    "apply_changes": false,
+    "ntp_backend": "timesyncd",
+    "ntp_config_path": "/etc/systemd/timesyncd.conf.d/99-ldap-ui.conf",
+    "dns_backend": "resolved",
+    "dns_config_path": "/etc/systemd/resolved.conf.d/99-ldap-ui.conf",
+    "ca_install_dir": "/usr/local/share/ca-certificates",
+    "ntp_servers": [
+      "0.pool.ntp.org",
+      "1.pool.ntp.org"
+    ],
+    "dns_servers": [
+      "1.1.1.1",
+      "9.9.9.9"
+    ],
+    "dns_search_domains": [
+      "example.local"
+    ]
+  },
+  "mock_bootstrap": {
+    "admin_username": "admin",
+    "admin_password": "ChangeMe123!"
+  }
+}

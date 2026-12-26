@@ -1,0 +1,19 @@
+services:
+  ldap-config-ui:
+    build: .
+    container_name: ldap-config-ui
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    environment:
+      LDAP_UI_MODE: ${LDAP_UI_MODE:-ldap}
+      LDAP_UI_SECRET_KEY: ${LDAP_UI_SECRET_KEY:-}
+      LDAP_URI: ${LDAP_URI:-ldaps://localhost:636}
+      LDAP_BASE_DN: ${LDAP_BASE_DN:-dc=example,dc=local}
+      LDAP_BIND_DN: ${LDAP_BIND_DN:-cn=admin,dc=example,dc=local}
+      LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD:-}
+      LDAP_ADMIN_GROUP_DN: ${LDAP_ADMIN_GROUP_DN:-cn=ldap-admins,ou=groups,dc=example,dc=local}
+      LDAP_UI_APPLY_SYSTEM: ${LDAP_UI_APPLY_SYSTEM:-false}
+    volumes:
+      - ./config.json:/app/config.json
+      - ./data:/app/data

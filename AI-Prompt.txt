@@ -1,0 +1,40 @@
+Can you make a custom config web i/f for ldap?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on charles-nano-2-desktop to test
+Prompt me for charles-nano-2-desktop creds if you don't have them
+charles-nano-2-desktop is accable via tailscale
+this web i/f should be able to edit users
+edit /add  service accounts
+edit /add  groups
+add / edit all of those
+edit users & service accounts passwords
+the web i/f should have a login using a group
+abilty to set ntp servers
+abilty to set dns serverr
+abity to set ca 
+ldap dashoard should control /  edit / manage / add / rm  all ldap features
+give dashboard icon
+give dasobaord ico file
+
+# Secondary
+
+
+pubish git resullts and comments  
+
+can you make it so you can edit the creds of the device
+
+make the dashboardd with mobile
+
+give this plugin an icon  
+
+publish this plugin to hacs or marketplace 
+
+can you give this app an icon, per vlan stats and allow the user to reconfigure the plugin
+
+
+give dashboard icon
+give dasobaord ico file
+## 
+# agy   --dangerously-skip-permissions
+agy --conversation=6f594318-d862-4a44-aaa5-b4a9ab4bc91c

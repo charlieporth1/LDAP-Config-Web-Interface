@@ -1,0 +1,17 @@
+[Unit]
+Description=LDAP Config Web Interface
+After=network-online.target slapd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ldap-config-ui
+ExecStart=/opt/ldap-config-ui/.venv/bin/gunicorn -b 0.0.0.0:8443 -w 2 --timeout 60 app:app
+Restart=on-failure
+RestartSec=5
+Environment=LDAP_UI_CONFIG=/opt/ldap-config-ui/config.json
+Environment=LDAP_UI_DATA_DIR=/opt/ldap-config-ui/data
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
