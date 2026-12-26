@@ -57,6 +57,43 @@ Edit `config.json` (or pass environment variables) to connect to your LDAP serve
 
 > Set `system.apply_changes: false` (default) if running unprivileged or inside a container without host systemd access. Changes are still validated, persisted in `config.json`, and previewed.
 
+## Docker Image
+
+Published on Docker Hub: [hub.docker.com/r/otihoith/ldap-config-web-interface](https://hub.docker.com/r/otihoith/ldap-config-web-interface)
+
+### Pull the Image
+
+```bash
+docker pull otihoith/ldap-config-web-interface:latest
+```
+
+### Run with Docker
+
+```bash
+cp config.example.json config.json
+docker run -d \
+  --name ldap-config-ui \
+  --restart unless-stopped \
+  -p 8443:8443 \
+  -v "$(pwd)/config.json:/app/config.json" \
+  -v "$(pwd)/data:/app/data" \
+  otihoith/ldap-config-web-interface:latest
+```
+
+### Run with Docker Compose
+
+```bash
+cp config.example.json config.json
+docker compose pull
+docker compose up -d
+```
+
+To build locally instead of pulling from Docker Hub, run:
+
+```bash
+docker compose up -d --build
+```
+
 ## Deploying to `charles-nano-2-desktop`
 
 A systemd unit and deploy script are included:
@@ -64,13 +101,6 @@ A systemd unit and deploy script are included:
 ```bash
 chmod +x deploy/deploy.sh
 ./deploy/deploy.sh charles-nano-2-desktop
-```
-
-Or deploy via Docker Compose:
-
-```bash
-cp config.example.json config.json
-docker compose up -d --build
 ```
 
 ## Running Tests

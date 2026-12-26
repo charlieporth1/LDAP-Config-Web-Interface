@@ -1,5 +1,6 @@
 services:
   ldap-config-ui:
+    image: otihoith/ldap-config-web-interface:latest
     build: .
     container_name: ldap-config-ui
     restart: unless-stopped

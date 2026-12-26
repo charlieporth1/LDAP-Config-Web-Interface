@@ -25,3 +25,7 @@
 - Host `charles-nano-2-desktop` is reachable on Tailscale (`100.87.29.115`) running `Armbian 26.11.10 bookworm`.
 - Automated SSH deployment was blocked by remote PAM access control: `/usr/local/lib/security/pam_host_acl.py failed: exit code 13` (`Connection closed by 100.87.29.115 port 22`).
 - Ready to deploy via `./deploy/deploy.sh charles-nano-2-desktop` once credentials/host ACL access is resolved.
+
+### Updated
+- Added Docker Hub reference (`https://hub.docker.com/r/otihoith/ldap-config-web-interface`) and `docker pull` / `docker run` / `docker compose pull` instructions to `README.md`.
+- Set `image: otihoith/ldap-config-web-interface:latest` in `docker-compose.yml`.
